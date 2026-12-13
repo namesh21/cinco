@@ -11,7 +11,7 @@ import { getPosts, categories, paginate, categoryUrl } from '../../lib/content';
 export async function getStaticPaths() {
   const posts = await getPosts();
   const pages = await getCollection('pages');
-  const reserved = new Set(['tag', 'page', 'busca', 'sobre', 'api']);
+  const reserved = new Set(['tag', 'page', 'busca', 'sobre', 'api', 'calculadoras']);
   const seen = new Set<string>();
   const paths: any[] = [];
   const add = (slug: string, props: any) => {

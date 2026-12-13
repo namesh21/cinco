@@ -1,8 +1,8 @@
 ---
-title: "O que é o IOF e quando pagar 2021"
+title: "O que é o IOF e quando você paga nos investimentos"
 description: "O IOF, Imposto Sobre Operações Financeiras, é pago por diversos motivos. Contratação de crédito, compra de moeda estrangeira, resgate de investimentos, etc…"
 pubDate: "2021-04-01T15:33:51Z"
-updatedDate: "2021-04-07T12:40:04Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "impostos"
 categories: ["impostos"]
 tags: ["iof","pra-que-serve-iof"]

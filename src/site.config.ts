@@ -17,9 +17,15 @@ export const SITE = {
   // Tags com menos posts que isso ficam com noindex,follow e fora do sitemap (evita páginas finas)
   tagIndexMinPosts: 2,
   postsPerPage: 12,
-  // Medição / monetização — deixe vazio para desativar
+  // Medição / monetização — também aceita variáveis PUBLIC_GA_ID / PUBLIC_ADSENSE_* no Cloudflare Pages
   ga4Id: '', // ex.: 'G-XXXXXXX'
   adsenseClient: '', // ex.: 'ca-pub-0000000000000000'
+  adsenseSlots: {
+    sidebar: '',
+    postTop: '',
+    postBottom: '',
+    calcResult: '',
+  },
   // Navegação principal (slugs de categoria)
   nav: ['cinco-maneiras', 'dicas', 'renda-fixa', 'renda-variavel', 'empresas', 'impostos', 'indicadores', 'news', 'quem-e'],
   disclaimer:

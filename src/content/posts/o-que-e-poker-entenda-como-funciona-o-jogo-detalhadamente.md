@@ -8,6 +8,7 @@ categories: ["cinco-maneiras"]
 tags: []
 author: "redacao"
 wpId: 890
+noindex: true
 ---
 **O que é poker**? O poker é um jogo de cartas muito popular, que requer habilidade e estratégia para se destacar. O objetivo do jogo é reunir o maior número possível de pontos, usando as cartas que cada jogador recebe.
 

@@ -1,8 +1,8 @@
 ---
-title: "Conheça os BDRs e proteja seus investimentos contra a alta do dólar 2021"
+title: "Conheça os BDRs: como investir em empresas estrangeiras pela B3"
 description: "Investindo no exterior com BDRs Brazilian Depositary Receipts (BDR) são recibos de depósito correspondentes a ações em empresas de custódia no exterior. São…"
 pubDate: "2021-10-14T20:06:40Z"
-updatedDate: "2021-10-14T20:14:29Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "renda-variavel"
 categories: ["renda-variavel"]
 tags: ["bdrs","investir-em-dolar","investir-no-exterior"]

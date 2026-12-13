@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CalculadoraSelicPoupanca from '../components/CalculadoraSelicPoupanca.astro';
+import { SITE } from '../site.config';
+import { abs } from '../lib/content';
+
+const title = 'Calculadoras Financeiras Gratuitas';
+const description =
+  'Simuladores gratuitos e imparciais do Cinco Invest: calcule quanto rende na Selic/CDI vs. Poupança, quanto cobrar como PJ vs. CLT e a economia de IR no PGBL.';
+
+const ferramentas = [
+  {
+    kicker: 'Trabalho e Impostos',
+    titulo: 'Calculadora PJ vs. CLT',
+    desc: 'Descubra quanto cobrar como Pessoa Jurídica para empatar ou ganhar mais do que um salário CLT considerando férias, 13º, FGTS e impostos.',
+    href: '/quanto-devo-cobrar-como-pj/',
+    cta: 'Abrir calculadora PJ vs. CLT →',
+  },
+  {
+    kicker: 'Previdência e IR',
+    titulo: 'Calculadora de PGBL vs. VGBL e IR',
+    desc: 'Simule o limite de 12% da renda tributável, quanto você economiza no Imposto de Renda e o ponto de virada frente ao VGBL.',
+    href: '/calculadora-pgbl/',
+    cta: 'Abrir calculadora de PGBL →',
+  },
+  {
+    kicker: 'Juros e Renda Fixa',
+    titulo: 'Guia do Copom + Selic / CDI',
+    desc: 'Entenda como o Copom define a Selic, veja o calendário de 2027 e simule o impacto dos juros nos seus investimentos.',
+    href: '/copom/',
+    cta: 'Ler guia do Copom →',
+  },
+];
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: abs('/calculadoras/'),
+    inLanguage: SITE.locale,
+  },
+];
+---
+
+<Base title={title} description={description} path="/calculadoras/" jsonLd={jsonLd}>
+  <div class="wrap">
+    <Breadcrumbs items={[{ name: 'Calculadoras' }]} />
+
+    <header class="archive-header">
+      <span class="kicker">Ferramentas Gratuitas</span>
+      <h1>Calculadoras Financeiras</h1>
+      <p>
+        Simuladores práticos, rápidos e sem propaganda de corretora para ajudar você a tomar decisões melhores com o seu dinheiro.
+      </p>
+    </header>
+
+    <section class="calc-hub-grid" aria-label="Principais calculadoras">
+      {ferramentas.map((f) => (
+        <article class="card calc-hub-card">
+          <div class="card-body">
+            <span class="kicker">{f.kicker}</span>
+            <h2 class="card-title"><a href={f.href}>{f.titulo}</a></h2>
+            <p class="card-desc">{f.desc}</p>
+            <p class="meta calc-hub-link"><a href={f.href}>{f.cta}</a></p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="wrap-narrow calc-hub-embed" aria-label="Simulador rápido Selic e CDI">
+      <CalculadoraSelicPoupanca />
+    </section>
+
+    <section class="wrap-narrow calc-hub-links">
+      <h2>Guias essenciais de Renda Fixa e Juros</h2>
+      <ul>
+        <li><a href="/copom/">O que é o Copom: como funciona, quem escolhe e calendário 2027</a></li>
+        <li><a href="/como-e-calculada-a-taxa-selic/">Como é calculada a Taxa Selic</a></li>
+        <li><a href="/como-e-calculado-o-cdi/">Como é calculado o CDI? Entenda na prática</a></li>
+        <li><a href="/o-que-e-um-cdb-2021/">O que é um CDB? Como funciona e quanto rende</a></li>
+        <li><a href="/o-que-voce-precisa-saber-sobre-renda-fixa/">O que você precisa saber sobre Renda Fixa</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .calc-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin: 24px 0 36px;
+  }
+  .calc-hub-card .card-body { padding: 22px; }
+  .calc-hub-card .card-title { font-family: var(--serif); font-size: 22px; }
+  .calc-hub-link { padding-top: 12px; font-weight: 700; }
+  .calc-hub-embed { padding: 0; }
+  .calc-hub-links { padding: 12px 0 24px; }
+  .calc-hub-links h2 { font-family: var(--serif); font-size: 24px; margin-bottom: 12px; }
+  .calc-hub-links ul { padding-left: 20px; display: grid; gap: 8px; }
+</style>

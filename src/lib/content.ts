@@ -61,7 +61,7 @@ export const wasUpdated = (p: Post) =>
 
 export function relatedPosts(post: Post, all: Post[], n = 4): Post[] {
   const scored = all
-    .filter((p) => p.id !== post.id)
+    .filter((p) => p.id !== post.id && !p.data.noindex)
     .map((p) => {
       let s = 0;
       s += p.data.tags.filter((t) => post.data.tags.includes(t)).length * 3;

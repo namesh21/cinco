@@ -1,8 +1,8 @@
 ---
-title: "O que são ETFs? Descubra aqui! 2021"
+title: "O que são ETFs e como funcionam na Bolsa"
 description: "Entenda os Exchange-Traded Funds e como fazer eles trabalharem para você Você já ouviu falar nos ETFs? Caso tenha dúvidas sobre o tema, acompanhe aqui nossas…"
 pubDate: "2021-03-15T20:06:59Z"
-updatedDate: "2021-04-01T04:14:54Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "dicas"
 categories: ["dicas","renda-variavel"]
 tags: ["acoes","etfs","exchenge-traded-funds","fundos-de-indice","fundos-de-investimento","ibovespa","indices","investimentos"]

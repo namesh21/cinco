@@ -1,0 +1,48 @@
+---
+/**
+ * Bloco de anúncio AdSense responsivo (Cinco Invest).
+ * Ativa automaticamente quando `SITE.adsenseClient` (ou `PUBLIC_ADSENSE_CLIENT`) e o slot estão definidos.
+ */
+import { SITE } from '../site.config';
+
+interface Props {
+  slot?: string;
+  label?: string;
+  class?: string;
+}
+
+const { slot = '', label = 'Publicidade', class: cls = '' } = Astro.props;
+const client = SITE.adsenseClient || import.meta.env.PUBLIC_ADSENSE_CLIENT || '';
+---
+
+{client && slot && (
+  <div class:list={['ad-slot', cls]} aria-label={label}>
+    <span class="ad-slot-label">{label}</span>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={client}
+      data-ad-slot={slot}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+)}
+
+<style>
+  .ad-slot {
+    margin: 24px 0;
+    text-align: center;
+    min-height: 90px;
+  }
+  .ad-slot-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+</style>

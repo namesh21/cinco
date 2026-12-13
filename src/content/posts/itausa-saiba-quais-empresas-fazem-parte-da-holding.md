@@ -1,8 +1,8 @@
 ---
-title: "Itausa: saiba quais empresas fazem parte da holding! 2021"
+title: "Itaúsa (ITSA4): quais empresas fazem parte da holding"
 description: "Empresas líderes de mercado fazem parte de uma das maiores holdings brasileiras Um dos maiores conglomerados do Brasil e uma das maiores empresas de capital…"
 pubDate: "2021-03-15T21:45:33Z"
-updatedDate: "2021-08-02T22:15:19Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "empresas"
 categories: ["empresas"]
 tags: ["holding","itausa"]

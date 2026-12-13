@@ -1,8 +1,8 @@
 ---
-title: "Como Investir com Pouco Dinheiro 2021"
+title: "Como investir com pouco dinheiro: guia para iniciantes"
 description: "Investir com pouco dinheiro é essencial para um ciclo financeiro pessoal saudável. Isso porque esse ciclo deve ser o seguinte: economizar, poupar e investir…"
 pubDate: "2021-08-03T13:11:27Z"
-updatedDate: "2021-08-04T00:48:45Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "dicas"
 categories: ["dicas"]
 tags: ["dicas","investimento"]

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import ViewCounter from './ViewCounter.astro';
 import PostCard from './PostCard.astro';
+import AdSlot from './AdSlot.astro';
 import CalcPjClt from './widgets/CalcPjClt.astro';
 import CalcPgbl from './widgets/CalcPgbl.astro';
 import CalculadoraSelicPoupanca from './CalculadoraSelicPoupanca.astro';
@@ -25,6 +26,8 @@ const updated = wasUpdated(post);
 const related = relatedPosts(post, await getPosts());
 const toc = headings.filter((h) => h.depth === 2);
 const image = d.cover?.src ?? SITE.defaultImage;
+const slotTop = SITE.adsenseSlots.postTop || import.meta.env.PUBLIC_ADSENSE_SLOT_POST_TOP || '';
+const slotBottom = SITE.adsenseSlots.postBottom || import.meta.env.PUBLIC_ADSENSE_SLOT_POST_BOTTOM || '';
 
 const jsonLd = [
   {
@@ -101,12 +104,16 @@ const jsonLd = [
       </nav>
     )}
 
+    <AdSlot slot={slotTop} />
+
     <div class="prose">
       <Content />
     </div>
     {d.widgets.includes('calc-pj') && <CalcPjClt />}
     {d.widgets.includes('calc-pgbl') && <CalcPgbl />}
     {d.widgets.includes('selic-poupanca') && <CalculadoraSelicPoupanca />}
+
+    <AdSlot slot={slotBottom} />
 
     {tagTerms.length > 0 && (
       <footer class="post-tags">

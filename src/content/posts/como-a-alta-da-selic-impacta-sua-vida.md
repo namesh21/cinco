@@ -13,6 +13,7 @@ cover:
   height: 391
 author: "redacao"
 wpId: 694
+widgets: ["selic-poupanca"]
 ---
 *A Selic (taxa básica de juros) é definida pelo Banco Central via Comitê de Política Monetária (Copom). Ela tem capacidade de alterar o preço dos outros ativos financeiros e da economia real. O objetivo ao manejá-la, portanto, é garantir que a inflação fique dentro do limite mínimo e máximo aceitável.*
 

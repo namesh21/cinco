@@ -1,8 +1,8 @@
 ---
-title: "Como funciona o IGP-M? IGPM 2021"
+title: "Como funciona o IGP-M e como ele afeta seu bolso"
 description: "O índice IGP-M é produzido mensalmente pela Fundação Getúlio Vargas (FGV) e tem como principal função balizar os reajustes de contratos imobiliários. Para…"
 pubDate: "2021-04-09T14:22:29Z"
-updatedDate: "2021-04-16T16:43:24Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "indicadores"
 categories: ["indicadores"]
 tags: ["como-e-calculado-igpm","como-funciona-igpm","igp-m-e-alugueis"]

@@ -1,8 +1,8 @@
 ---
-title: "Conheça as debêntures e diversifique seus investimentos 2021"
+title: "Conheça as debêntures e como funcionam na renda fixa"
 description: "As debêntures são ativos de renda fixa que representam empréstimos a empresas privadas. Esses empréstimos, todavia, têm como exceção os feitos a instituições…"
 pubDate: "2021-10-05T16:02:44Z"
-updatedDate: "2021-10-05T16:10:59Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "renda-fixa"
 categories: ["renda-fixa"]
 tags: ["debentures","renda-fixxa","titulos"]

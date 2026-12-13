@@ -1,8 +1,8 @@
 ---
-title: "Como é calculado o CDI? 2021"
+title: "Como é calculado o CDI? Entenda na prática"
 description: "Se você conhece os investimentos de renda fixa, provavelmente, já ouviu falar no CDB. Um dos tipos de CDB é o pós-fixado, geralmente, atrelado ao índice CDI…"
 pubDate: "2021-06-14T13:09:41Z"
-updatedDate: "2021-06-14T13:16:03Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "indicadores"
 categories: ["indicadores"]
 tags: ["calculo-do-cdi","cdi"]
@@ -13,6 +13,7 @@ cover:
   height: 597
 author: "namesh"
 wpId: 555
+widgets: ["selic-poupanca"]
 ---
 Se você conhece os investimentos de renda fixa, provavelmente, já ouviu falar no CDB. Um dos tipos de CDB é o pós-fixado, geralmente, atrelado ao índice CDI (Certificado de Depósito Interbancário). Esse indexador também remunera outros tipos de renda fixa, como a LCI e LCA.
 

@@ -1,8 +1,8 @@
 ---
-title: "O que você precisa saber sobre Renda Fixa 2021"
+title: "O que você precisa saber sobre Renda Fixa"
 description: "A Renda Fixa é uma opção segura de investimento, então ganha notoriedade em tempos de crise. Portanto é ideal para quem quer continuar colhendo rendimento…"
 pubDate: "2021-03-29T17:59:00Z"
-updatedDate: "2021-03-29T20:21:19Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "renda-fixa"
 categories: ["renda-fixa"]
 tags: ["definicoes","o-que-voce-precisa-saber","renda-fixa"]
@@ -13,6 +13,7 @@ cover:
   height: 453
 author: "redacao"
 wpId: 304
+widgets: ["selic-poupanca"]
 ---
 A Renda Fixa é uma opção segura de investimento, então ganha notoriedade em tempos de crise. Portanto é ideal para quem quer continuar colhendo rendimento sem se arriscar.
 

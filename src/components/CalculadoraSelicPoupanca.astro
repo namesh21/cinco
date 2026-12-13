@@ -4,13 +4,17 @@
  * Calcula rendimento líquido com tabela regressiva de IR, LCI/LCA isenta e regra oficial da Poupança (8,5%).
  */
 import { SITE } from '../site.config';
+import AdSlot from './AdSlot.astro';
 
 interface Props {
   selicPadrao?: number;
   adSlot?: string;
 }
 
-const { selicPadrao = 13.75, adSlot = '' } = Astro.props;
+const {
+  selicPadrao = 13.75,
+  adSlot = SITE.adsenseSlots.calcResult || import.meta.env.PUBLIC_ADSENSE_SLOT_CALC || '',
+} = Astro.props;
 ---
 
 <section class="ci-calc" data-ci-selic-calc>
@@ -90,20 +94,7 @@ const { selicPadrao = 13.75, adSlot = '' } = Astro.props;
 
     <p class="ci-footnote" data-out="regra-nota"></p>
 
-    {SITE.adsenseClient && adSlot && (
-      <div class="ci-ad" aria-label="Publicidade">
-        <span class="ci-ad-lbl">Publicidade</span>
-        <ins
-          class="adsbygoogle"
-          style="display:block"
-          data-ad-client={SITE.adsenseClient}
-          data-ad-slot={adSlot}
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-        ></ins>
-        <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      </div>
-    )}
+    <AdSlot slot={adSlot} />
   </div>
 </section>
 

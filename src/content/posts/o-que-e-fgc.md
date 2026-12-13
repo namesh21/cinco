@@ -1,8 +1,8 @@
 ---
-title: "O que é FGC? – Será que realmente é seguro? 2021"
+title: "O que é FGC? Entenda como funciona a garantia na renda fixa"
 description: "O que é FGC? Qual a sua função no mercado de crédito e de investimento e por que o nome dele está tão em alta? Temos que nos preocupar? Caso"
 pubDate: "2021-05-01T12:38:50Z"
-updatedDate: "2023-06-23T04:03:21Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "renda-fixa"
 categories: ["renda-fixa"]
 tags: ["fundo-garantidor-de-credito","o-que-e-fgc"]

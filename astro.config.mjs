@@ -13,6 +13,14 @@ const thinTags = new Set(
     .map((t) => `${SITE_URL}/tag/${t.slug}/`),
 );
 
+// Posts marcados com noindex: true também ficam fora do sitemap
+const noindexPosts = new Set(
+  fs.readdirSync(new URL('./src/content/posts', import.meta.url))
+    .filter((f) => f.endsWith('.md'))
+    .filter((f) => /^noindex:\s*true\b/m.test(fs.readFileSync(new URL(`./src/content/posts/${f}`, import.meta.url), 'utf8')))
+    .map((f) => `${SITE_URL}/${f.replace(/\.md$/, '')}/`),
+);
+
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
@@ -23,7 +31,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !thinTags.has(page) && !page.endsWith('/busca/') && !page.includes('/404'),
+      filter: (page) => !thinTags.has(page) && !noindexPosts.has(page) && !page.endsWith('/busca/') && !page.includes('/404'),
       changefreq: 'weekly',
       i18n: undefined,
     }),

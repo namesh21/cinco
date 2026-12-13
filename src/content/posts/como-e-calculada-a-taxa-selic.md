@@ -13,6 +13,7 @@ cover:
   height: 533
 author: "redacao"
 wpId: 343
+widgets: ["selic-poupanca"]
 ---
 A Taxa Selic significa a Taxa do Sistema Especial de Liquidação e Custódia. Esse é o sistema que lida com as transações de Títulos Públicos Federais.
 

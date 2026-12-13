@@ -1,8 +1,8 @@
 ---
-title: "O que é um CDB? 2021"
+title: "O que é um CDB? Como funciona e quanto rende"
 description: "Se você está pensando em começar a investir, você já deve ter ouvido falar do CDB. O Certificado de Depósito Bancário (CDB) é um título de dívida privada…"
 pubDate: "2021-06-09T22:42:50Z"
-updatedDate: "2021-08-02T22:13:33Z"
+updatedDate: "2026-12-13T12:00:00Z"
 category: "renda-variavel"
 categories: ["renda-variavel"]
 tags: ["cdbs"]
@@ -13,6 +13,7 @@ cover:
   height: 400
 author: "namesh"
 wpId: 548
+widgets: ["selic-poupanca"]
 ---
 Se você está pensando em começar a investir, você já deve ter ouvido falar do CDB.
 

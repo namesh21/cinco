@@ -1,8 +1,20 @@
 ---
 import TopPosts from './TopPosts.astro';
+import AdSlot from './AdSlot.astro';
+import { SITE } from '../site.config';
 import { categories, categoryUrl } from '../lib/content';
+const sidebarSlot = SITE.adsenseSlots.sidebar || import.meta.env.PUBLIC_ADSENSE_SLOT_SIDEBAR || '';
 ---
 <aside class="sidebar">
+  <section class="widget widget-tools">
+    <h2 class="widget-title">Calculadoras Gratuitas</h2>
+    <ul class="cat-list">
+      <li><a href="/calculadoras/">Selic / CDI vs. Poupança</a> <span>→</span></li>
+      <li><a href="/quanto-devo-cobrar-como-pj/">PJ vs. CLT</a> <span>→</span></li>
+      <li><a href="/calculadora-pgbl/">PGBL / VGBL e IR</a> <span>→</span></li>
+    </ul>
+  </section>
+  <AdSlot slot={sidebarSlot} />
   <TopPosts />
   <section class="widget">
     <h2 class="widget-title">Categorias</h2>
