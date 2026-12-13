@@ -1,0 +1,344 @@
+---
+/**
+ * Calculadora Selic / CDI vs. Poupança (Cinco Invest)
+ * Calcula rendimento líquido com tabela regressiva de IR, LCI/LCA isenta e regra oficial da Poupança (8,5%).
+ */
+import { SITE } from '../site.config';
+
+interface Props {
+  selicPadrao?: number;
+  adSlot?: string;
+}
+
+const { selicPadrao = 13.75, adSlot = '' } = Astro.props;
+---
+
+<section class="ci-calc" data-ci-selic-calc>
+  <header class="ci-calc-head">
+    <span class="ci-calc-kicker">Simulador Interativo</span>
+    <h2 class="ci-calc-title">Quanto rende seu dinheiro na Selic / CDI vs. Poupança?</h2>
+    <p class="ci-calc-sub">
+      Altere a taxa Selic abaixo para simular o impacto de altas ou cortes do Copom no seu bolso — já com desconto do Imposto de Renda.
+    </p>
+  </header>
+
+  <form class="ci-calc-form" novalidate>
+    <div class="ci-calc-grid">
+      <div class="ci-field">
+        <label for="ci-valor">Valor inicial (R$)</label>
+        <input id="ci-valor" name="valor" type="text" inputmode="decimal" value="10.000,00" />
+      </div>
+
+      <div class="ci-field">
+        <label for="ci-aporte">Aporte mensal (R$ — opcional)</label>
+        <input id="ci-aporte" name="aporte" type="text" inputmode="decimal" value="0,00" />
+      </div>
+
+      <div class="ci-field">
+        <label for="ci-meses">Prazo (meses)</label>
+        <input id="ci-meses" name="meses" type="number" min="1" max="360" value="12" />
+        <div class="ci-quick-row" role="group" aria-label="Prazos rápidos">
+          <button type="button" class="ci-chip" data-meses="6">6m</button>
+          <button type="button" class="ci-chip active" data-meses="12">1 ano</button>
+          <button type="button" class="ci-chip" data-meses="24">2 anos</button>
+          <button type="button" class="ci-chip" data-meses="60">5 anos</button>
+        </div>
+      </div>
+
+      <div class="ci-field">
+        <label for="ci-selic">Taxa Selic anual (% a.a.)</label>
+        <input id="ci-selic" name="selic" type="text" inputmode="decimal" value={selicPadrao.toFixed(2).replace('.', ',')} />
+        <div class="ci-quick-row" role="group" aria-label="Cenários de Selic">
+          <button type="button" class="ci-chip" data-selic="10,50">10,5%</button>
+          <button type="button" class="ci-chip" data-selic="12,00">12%</button>
+          <button type="button" class="ci-chip active" data-selic={selicPadrao.toFixed(2).replace('.', ',')}>{selicPadrao.toFixed(2).replace('.', ',')}%</button>
+          <button type="button" class="ci-chip" data-selic="15,00">15%</button>
+        </div>
+      </div>
+
+      <div class="ci-field ci-field-full">
+        <label for="ci-cdi-pct">Rendimento do CDB (% do CDI)</label>
+        <input id="ci-cdi-pct" name="cdi_pct" type="number" min="50" max="150" step="1" value="100" />
+      </div>
+    </div>
+
+    <button type="submit" class="ci-btn">Simular rendimento líquido</button>
+  </form>
+
+  <div class="ci-res" aria-live="polite">
+    <div class="ci-diff-banner" data-out="diff"></div>
+
+    <div class="ci-kpis">
+      <div class="ci-kpi ci-kpi-win">
+        <span class="ci-kpi-lbl" data-out="cdb-lbl">CDB 100% CDI (Líquido)</span>
+        <strong class="ci-kpi-val" data-out="cdb-total">R$ 0,00</strong>
+        <span class="ci-kpi-note" data-out="cdb-lucro">+R$ 0,00 de lucro (IR 20%)</span>
+      </div>
+
+      <div class="ci-kpi">
+        <span class="ci-kpi-lbl">LCI / LCA 90% CDI (Isenta)</span>
+        <strong class="ci-kpi-val" data-out="lci-total">R$ 0,00</strong>
+        <span class="ci-kpi-note" data-out="lci-lucro">+R$ 0,00 de lucro (sem IR)</span>
+      </div>
+
+      <div class="ci-kpi">
+        <span class="ci-kpi-lbl">Poupança (Isenta)</span>
+        <strong class="ci-kpi-val" data-out="poup-total">R$ 0,00</strong>
+        <span class="ci-kpi-note" data-out="poup-lucro">+R$ 0,00 de lucro</span>
+      </div>
+    </div>
+
+    <p class="ci-footnote" data-out="regra-nota"></p>
+
+    {SITE.adsenseClient && adSlot && (
+      <div class="ci-ad" aria-label="Publicidade">
+        <span class="ci-ad-lbl">Publicidade</span>
+        <ins
+          class="adsbygoogle"
+          style="display:block"
+          data-ad-client={SITE.adsenseClient}
+          data-ad-slot={adSlot}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    )}
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    function parseBR(v) {
+      if (!v) return 0;
+      var s = String(v).replace(/[^\d.,]/g, '');
+      if (s.indexOf(',') !== -1) {
+        s = s.replace(/\./g, '').replace(',', '.');
+      } else {
+        var parts = s.split('.');
+        if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
+          s = s.replace(/\./g, '');
+        }
+      }
+      var n = parseFloat(s);
+      return isNaN(n) ? 0 : n;
+    }
+    function fmtBRL(n) {
+      return (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    function irRate(meses) {
+      if (meses <= 6) return 0.225;
+      if (meses <= 12) return 0.20;
+      if (meses <= 24) return 0.175;
+      return 0.15;
+    }
+    function futureValue(inicial, aporte, taxaMensal, meses) {
+      var saldo = inicial;
+      for (var i = 0; i < meses; i++) {
+        saldo = saldo * (1 + taxaMensal) + aporte;
+      }
+      return saldo;
+    }
+
+    document.querySelectorAll('[data-ci-selic-calc]').forEach(function (root) {
+      // Se existir um placeholder dentro do Markdown do artigo, move a calculadora para ele
+      var slot = document.querySelector('[data-widget-slot="selic-poupanca"]');
+      if (slot && slot.parentNode) {
+        slot.replaceWith(root);
+      }
+
+      var form = root.querySelector('.ci-calc-form');
+      if (!form) return;
+
+      root.querySelectorAll('[data-meses]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          root.querySelectorAll('[data-meses]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          form.meses.value = btn.getAttribute('data-meses');
+          calc();
+        });
+      });
+
+      root.querySelectorAll('[data-selic]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          root.querySelectorAll('[data-selic]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          form.selic.value = btn.getAttribute('data-selic');
+          calc();
+        });
+      });
+
+      function calc() {
+        var inicial = parseBR(form.valor.value);
+        var aporte = parseBR(form.aporte.value);
+        var meses = Math.max(1, Math.min(360, parseInt(form.meses.value, 10) || 12));
+        var selic = Math.max(0.5, parseBR(form.selic.value));
+        var cdiPct = Math.max(50, parseFloat(form.cdi_pct.value) || 100);
+        if (inicial <= 0 && aporte <= 0) return;
+
+        var totalInvestido = inicial + aporte * meses;
+        var cdiAnual = Math.max(0.1, selic - 0.10);
+
+        // CDB / Pós-fixado (com IR regressivo)
+        var taxaCdbAnual = (cdiAnual * (cdiPct / 100)) / 100;
+        var taxaCdbMensal = Math.pow(1 + taxaCdbAnual, 1 / 12) - 1;
+        var cdbBruto = futureValue(inicial, aporte, taxaCdbMensal, meses);
+        var cdbGanhoBruto = Math.max(0, cdbBruto - totalInvestido);
+        var aliqIr = irRate(meses);
+        var cdbLucroLiq = cdbGanhoBruto * (1 - aliqIr);
+        var cdbTotalLiq = totalInvestido + cdbLucroLiq;
+
+        // LCI / LCA 90% CDI (isenta de IR)
+        var taxaLciAnual = (cdiAnual * 0.90) / 100;
+        var taxaLciMensal = Math.pow(1 + taxaLciAnual, 1 / 12) - 1;
+        var lciTotal = futureValue(inicial, aporte, taxaLciMensal, meses);
+        var lciLucro = Math.max(0, lciTotal - totalInvestido);
+
+        // Poupança (regra oficial: >8,5% = 0,5% a.m. + TR; <=8,5% = 70% Selic)
+        var taxaPoupMensal = selic > 8.5
+          ? 0.005
+          : (Math.pow(1 + (selic * 0.70) / 100, 1 / 12) - 1);
+        var poupTotal = futureValue(inicial, aporte, taxaPoupMensal, meses);
+        var poupLucro = Math.max(0, poupTotal - totalInvestido);
+
+        var diffCdbPoup = cdbTotalLiq - poupTotal;
+        var irPctTxt = (aliqIr * 100).toFixed(1).replace('.0', '').replace('.', ',') + '%';
+
+        root.querySelector('[data-out="cdb-lbl"]').textContent = 'CDB ' + cdiPct + '% CDI (Líquido)';
+        root.querySelector('[data-out="cdb-total"]').textContent = fmtBRL(cdbTotalLiq);
+        root.querySelector('[data-out="cdb-lucro"]').textContent = '+' + fmtBRL(cdbLucroLiq) + ' líquidos (IR ' + irPctTxt + ')';
+
+        root.querySelector('[data-out="lci-total"]').textContent = fmtBRL(lciTotal);
+        root.querySelector('[data-out="lci-lucro"]').textContent = '+' + fmtBRL(lciLucro) + ' (isento de IR)';
+
+        root.querySelector('[data-out="poup-total"]').textContent = fmtBRL(poupTotal);
+        root.querySelector('[data-out="poup-lucro"]').textContent = '+' + fmtBRL(poupLucro) + ' (isento de IR)';
+
+        var diffEl = root.querySelector('[data-out="diff"]');
+        if (diffCdbPoup > 0) {
+          diffEl.textContent = 'Em ' + meses + (meses === 1 ? ' mês' : ' meses') + ' com Selic a ' + selic.toFixed(2).replace('.', ',') + '%, o CDB a ' + cdiPct + '% do CDI rende ' + fmtBRL(diffCdbPoup) + ' a mais do que a Poupança (já descontando IR).';
+        } else {
+          diffEl.textContent = 'Com esses parâmetros, a diferença entre CDB e Poupança é de ' + fmtBRL(Math.abs(diffCdbPoup)) + ' no período.';
+        }
+
+        root.querySelector('[data-out="regra-nota"]').textContent =
+          'Parâmetros da simulação: CDI estimado em ' + cdiAnual.toFixed(2).replace('.', ',') + '% a.a. · Total investido: ' + fmtBRL(totalInvestido) +
+          ' · Poupança calculada pela regra oficial (' + (selic > 8.5 ? '0,5% ao mês + TR desconsiderada' : '70% da Selic ao ano') + '). Simulação educativa sem garantia de rentabilidade.';
+      }
+
+      form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+      calc();
+    });
+  })();
+</script>
+
+<style>
+  .ci-calc {
+    margin: 28px 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 28px -20px rgba(11, 61, 46, 0.35);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .ci-calc-head { margin-bottom: 18px; }
+  .ci-calc-kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--brand);
+    background: #e6f3ec;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .ci-calc-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    margin: 0 0 6px !important;
+    color: var(--ink);
+  }
+  .ci-calc-sub { margin: 0 !important; font-size: 15px; color: var(--ink-2); }
+  .ci-calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .ci-field { display: flex; flex-direction: column; gap: 6px; }
+  .ci-field-full { grid-column: 1 / -1; }
+  .ci-field label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .ci-field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .ci-field input:focus { outline: none; border-color: var(--brand-2); background: var(--surface); }
+  .ci-quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .ci-chip {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .ci-chip.active, .ci-chip:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .ci-btn {
+    margin-top: 16px;
+    width: 100%;
+    height: 46px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .ci-btn:hover { background: var(--brand-2); }
+  .ci-res { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .ci-diff-banner {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #eaf7f1;
+    border: 1px solid #bfe6d3;
+    color: var(--brand);
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .ci-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ci-kpi {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ci-kpi-win { background: #f2faf6; border-color: #a9dec4; }
+  .ci-kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .ci-kpi-val { font-family: var(--serif); font-size: 22px; color: var(--ink); line-height: 1.2; }
+  .ci-kpi-win .ci-kpi-val { color: var(--brand); }
+  .ci-kpi-note { font-size: 12.5px; color: var(--ink-2); }
+  .ci-footnote { margin: 12px 0 0 !important; font-size: 12.5px; color: var(--muted); }
+  .ci-ad { margin: 16px 0 0; text-align: center; min-height: 90px; }
+  .ci-ad-lbl { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
+  @media (max-width: 680px) {
+    .ci-calc { padding: 18px; }
+    .ci-calc-grid, .ci-kpis { grid-template-columns: 1fr; }
+    .ci-calc-title { font-size: 21px; }
+  }
+</style>

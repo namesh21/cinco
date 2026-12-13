@@ -6,6 +6,7 @@ import ViewCounter from './ViewCounter.astro';
 import PostCard from './PostCard.astro';
 import CalcPjClt from './widgets/CalcPjClt.astro';
 import CalcPgbl from './widgets/CalcPgbl.astro';
+import CalculadoraSelicPoupanca from './CalculadoraSelicPoupanca.astro';
 import { SITE } from '../site.config';
 import {
   type Post, abs, postUrl, postMdUrl, getCategory, categoryUrl, getTag, tagUrl, getAuthor,
@@ -105,6 +106,7 @@ const jsonLd = [
     </div>
     {d.widgets.includes('calc-pj') && <CalcPjClt />}
     {d.widgets.includes('calc-pgbl') && <CalcPgbl />}
+    {d.widgets.includes('selic-poupanca') && <CalculadoraSelicPoupanca />}
 
     {tagTerms.length > 0 && (
       <footer class="post-tags">
