@@ -8,7 +8,7 @@ categories: ["impostos", "dicas"]
 tags: ["cnpj-tecnico", "reforma-tributaria", "simples-nacional", "pj", "imposto-de-renda", "inss"]
 cover:
   src: "/img/posts/calculadora-cnpj-tecnico.jpg"
-  alt: "Arte com o título Calculadora CNPJ técnico e a comparação entre pessoa física e empresa no Simples"
+  alt: "Ilustração de uma balança pesando o CNPJ técnico da pessoa física contra uma empresa no Simples Nacional"
   width: 1200
   height: 675
 author: "redacao"
