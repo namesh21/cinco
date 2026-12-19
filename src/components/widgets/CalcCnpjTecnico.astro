@@ -1,0 +1,221 @@
+---
+// Calculadora CNPJ técnico x empresa no Simples. Entra no post onde houver <div data-widget="calc-cnpj-tecnico"></div>.
+---
+<div id="calc-cnpjt-src" hidden>
+  <section class="calc" aria-labelledby="calc-cnpjt-title">
+    <h2 id="calc-cnpjt-title" class="calc-title">Calculadora CNPJ técnico x Simples Nacional (2027)</h2>
+    <form class="calc-form" novalidate>
+      <fieldset>
+        <legend>Seu trabalho</legend>
+        <label>Quanto você recebe por mês <small>valor total pago pelos clientes</small>
+          <span class="money"><input name="fat" inputmode="decimal" value="10.000" required /></span>
+        </label>
+        <label>Tipo de serviço
+          <select name="tipo">
+            <option value="geral">Outras atividades (10,5%)</option>
+            <option value="intelectual">Profissão do art. 127: advogado, engenheiro, contador… (−30%)</option>
+            <option value="saude">Saúde do Anexo III: consulta, terapia (−60%)</option>
+          </select>
+        </label>
+        <label>Quem são seus clientes
+          <select name="emp">
+            <option value="0">Só pessoas físicas</option>
+            <option value="25">Mais pessoas físicas que empresas</option>
+            <option value="50">Metade de cada</option>
+            <option value="75">Mais empresas que pessoas físicas</option>
+            <option value="100">Só empresas</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="rep" />
+          <span>Somo o IBS e a CBS ao preço que cobro das empresas <small>elas recuperam o imposto como crédito</small></span>
+        </label>
+        <label>Dependentes no IR
+          <input name="dep" type="number" min="0" max="10" value="0" />
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Custos e empresa</legend>
+        <label>Despesas do trabalho por mês <small>aluguel, internet, materiais, softwares</small>
+          <span class="money"><input name="desp" inputmode="decimal" value="800" /></span>
+        </label>
+        <label>Parte das despesas com nota que dá crédito <small>compras de empresas fora do Simples</small>
+          <span class="pct"><input name="cred" type="number" min="0" max="100" step="5" value="30" /></span>
+        </label>
+        <label>ISS como autônomo no ano <small>valor fixo cobrado pela prefeitura</small>
+          <span class="money"><input name="iss" inputmode="decimal" value="600" /></span>
+        </label>
+        <label>Contador da empresa por mês
+          <span class="money"><input name="cpj" inputmode="decimal" value="250" /></span>
+        </label>
+        <label>Contador como pessoa física por mês <small>se você contratar ajuda para o CNPJ técnico</small>
+          <span class="money"><input name="cpf" inputmode="decimal" value="0" /></span>
+        </label>
+        <label>Anexo do Simples
+          <select name="anexo">
+            <option value="fatorR">Atividade com Fator R (Anexo III ou V)</option>
+            <option value="III">Sempre Anexo III</option>
+            <option value="IV">Anexo IV (advocacia)</option>
+          </select>
+        </label>
+      </fieldset>
+    </form>
+
+    <div class="calc-result" aria-live="polite">
+      <div class="calc-highlight">
+        <p class="calc-kicker">No seu caso, deixa mais dinheiro no bolso</p>
+        <p class="calc-big" data-out="vencedor">-</p>
+        <p class="calc-sub" data-out="ano"></p>
+        <p class="calc-sub" data-out="virada"></p>
+        <p class="calc-sub" data-out="nano"></p>
+      </div>
+
+      <div class="calc-table-wrap">
+        <table class="calc-table">
+          <caption>Um mês de trabalho, valores em reais</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">CNPJ técnico<br /><small>pessoa física</small></th><th scope="col">Empresa<br /><small data-out="anexoTit">Simples Nacional</small></th></tr>
+          </thead>
+          <tbody data-out="tabela"></tbody>
+        </table>
+      </div>
+
+      <div class="calc-table-wrap">
+        <table class="calc-table">
+          <caption>Quanto sobra por mês em outros faturamentos, com os mesmos custos</caption>
+          <thead>
+            <tr><th scope="col">Recebe por mês</th><th scope="col">CNPJ técnico</th><th scope="col">Empresa</th><th scope="col">Vantagem</th></tr>
+          </thead>
+          <tbody data-out="faixas"></tbody>
+        </table>
+      </div>
+
+      <p class="calc-actions"><button type="button" class="calc-btn" data-out="share">Copiar link desta simulação</button></p>
+      <p class="calc-note">Regras de 2027: IBS e CBS de 10,5% (Resolução do Senado 61/2026), cobrados por fora e sem ISS na base; nanoempreendedor abaixo de R$ 55 mil por ano. IR pelo carnê-leão com livro-caixa e a redução da Lei 15.270/2025. INSS de 20% para clientes pessoa física e 11% retido por empresas, até o teto de R$ 8.475,55. Simples com pró-labore de 28% no Fator R ou de um salário mínimo (R$ 1.743), dividendos isentos até R$ 50 mil por mês. Faturamento igual todo mês. Use como referência e confirme com seu contador.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { calcular } from '../../lib/cnpjtecnico.js';
+
+  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const pct = new Intl.NumberFormat('pt-BR', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const parse = (v: FormDataEntryValue | null) => Number(String(v ?? '').replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')) || 0;
+  const fmtInput = (n: number) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(n);
+
+  function mount() {
+    const src = document.getElementById('calc-cnpjt-src');
+    const slot = document.querySelector('[data-widget="calc-cnpj-tecnico"]');
+    if (!src || !slot) return;
+    slot.replaceWith(src.firstElementChild!);
+    src.remove();
+    const root = document.querySelector<HTMLElement>('[aria-labelledby="calc-cnpjt-title"]')!;
+    const form = root.querySelector('form')!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+
+    // restaura a simulação a partir do endereço
+    const params = new URLSearchParams(location.search);
+    for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+      if (!el.name || !params.has(el.name)) continue;
+      if (el.type === 'checkbox') el.checked = params.get(el.name) === '1';
+      else el.value = params.get(el.name)!;
+    }
+
+    const linkAtual = () => {
+      const p = new URLSearchParams();
+      for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+        if (!el.name) continue;
+        if (el.type === 'checkbox') p.set(el.name, el.checked ? '1' : '0');
+        else if (el.value.trim()) p.set(el.name, el.value.trim());
+      }
+      return `${location.origin}${location.pathname}?${p}`;
+    };
+
+    const fill = (key: string, rows: [string, (number | string | null)[], boolean?][]) => {
+      out(key).replaceChildren(...rows.map(([label, vals, strong]) => {
+        const tr = document.createElement('tr');
+        if (strong) tr.className = 'total';
+        const th = document.createElement('th'); th.scope = 'row'; th.textContent = label; tr.append(th);
+        vals.forEach((v) => { const td = document.createElement('td'); td.textContent = typeof v === 'number' ? brl.format(v) : v ?? '-'; tr.append(td); });
+        return tr;
+      }));
+    };
+
+    const run = () => {
+      const fd = new FormData(form);
+      const input = {
+        faturamento: parse(fd.get('fat')),
+        tipo: String(fd.get('tipo')),
+        pctEmpresas: (Number(fd.get('emp')) || 0) / 100,
+        repasse: fd.get('rep') === 'on',
+        dependentes: Number(fd.get('dep')) || 0,
+        despesas: parse(fd.get('desp')),
+        pctCredito: Math.min(100, Math.max(0, Number(fd.get('cred')) || 0)) / 100,
+        issAnual: parse(fd.get('iss')),
+        contadorPJ: parse(fd.get('cpj')),
+        contadorPF: parse(fd.get('cpf')),
+        anexo: String(fd.get('anexo')),
+      };
+      if (input.faturamento <= 0) return;
+      const { pf, pj, diferenca, virada, faixas } = calcular(input);
+
+      if (!pj) {
+        out('vencedor').textContent = 'Acima do limite do Simples';
+        out('ano').textContent = 'Com mais de R$ 4,8 milhões por ano, a empresa vai para o Lucro Presumido ou Real. Procure um contador.';
+        out('virada').textContent = ''; out('nano').textContent = '';
+        return;
+      }
+      const empresaGanha = (diferenca ?? 0) > 0;
+      const dif = Math.abs(diferenca ?? 0);
+      out('vencedor').textContent = dif < 50
+        ? 'Empate técnico'
+        : `${empresaGanha ? 'Empresa no Simples' : 'CNPJ técnico'}: + ${brl.format(dif)} por mês`;
+      out('ano').textContent = dif < 50
+        ? 'A diferença é menor que R$ 50 por mês. Decida pela praticidade e pela aposentadoria.'
+        : `Em 12 meses, a diferença chega a ${brl.format(dif * 12)}.`;
+      out('virada').textContent = virada
+        ? `Com estes custos, a empresa passa a valer a pena a partir de ${brl.format(virada)} por mês.`
+        : 'Com estes custos, a empresa não supera a pessoa física em nenhuma faixa até R$ 150 mil por mês.';
+      out('nano').textContent = pf.nanoempreendedor
+        ? 'Abaixo de R$ 55 mil por ano, você pode ser nanoempreendedor e não pagar IBS e CBS. A conta já considera isso. Confirme se você cumpre as condições.'
+        : '';
+      out('anexoTit').textContent = `Simples, Anexo ${pj.anexo}${pj.fatorR ? ' com Fator R' : ''}`;
+
+      fill('tabela', [
+        ['Recebido dos clientes', [pf.recebido, pj.recebido]],
+        [`IBS e CBS (${pct.format(pf.aliquotaIbsCbs)})`, [pf.ibsCbs ? -pf.ibsCbs : 0, 'dentro do DAS']],
+        ['ISS', [pf.iss ? -pf.iss : 0, 'dentro do DAS']],
+        [`DAS do Simples (${pct.format(pj.aliquotaSimples)})`, ['-', -pj.das]],
+        ['INSS', [-pf.inss, -pj.inss]],
+        ['Imposto de Renda', [pf.ir ? -pf.ir : 0, pj.ir ? -pj.ir : 0]],
+        ['Contador', [pf.contador ? -pf.contador : 0, pj.contador ? -pj.contador : 0]],
+        ['Despesas do trabalho', [pf.despesas ? -pf.despesas : 0, pj.despesas ? -pj.despesas : 0]],
+        ['Sobra no seu bolso', [pf.liquido, pj.liquido], true],
+        ['Impostos sobre o recebido', [pct.format(pf.carga), pct.format(pj.carga)]],
+        ['Pró-labore', ['-', pj.proLabore]],
+        ['Base do INSS para a aposentadoria', [pf.baseAposentadoria, pj.baseAposentadoria]],
+      ]);
+
+      fill('faixas', faixas.map((f) => {
+        const v = f.pj == null ? null : f.pj - f.pf;
+        const vant = v == null ? '-' : Math.abs(v) < 50 ? 'empate' : `${v > 0 ? 'Empresa' : 'CNPJ técnico'} + ${brl.format(Math.abs(v))}`;
+        return [brl.format(f.faturamento), [f.pf, f.pj, vant]];
+      }));
+
+      history.replaceState(null, '', linkAtual().replace(location.origin, '') + location.hash);
+    };
+
+    form.addEventListener('input', run);
+    form.querySelectorAll<HTMLInputElement>('.money input').forEach((i) =>
+      i.addEventListener('blur', () => { i.value = fmtInput(parse(i.value)); }),
+    );
+    out('share').addEventListener('click', async () => {
+      const b = out('share');
+      try { await navigator.clipboard.writeText(linkAtual()); b.textContent = 'Link copiado!'; }
+      catch { b.textContent = 'Copie o endereço da página'; }
+      setTimeout(() => { b.textContent = 'Copiar link desta simulação'; }, 2500);
+    });
+    run();
+  }
+  mount();
+</script>

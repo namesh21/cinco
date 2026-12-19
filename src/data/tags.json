@@ -15,7 +15,7 @@
     "slug": "imposto-de-renda",
     "name": "imposto de renda",
     "description": "",
-    "count": 7
+    "count": 8
   },
   {
     "slug": "investimentos",
@@ -771,7 +771,7 @@
     "slug": "inss",
     "name": "INSS",
     "description": "",
-    "count": 1
+    "count": 2
   },
   {
     "slug": "internet",
@@ -1317,7 +1317,7 @@
     "slug": "pj",
     "name": "PJ",
     "description": "",
-    "count": 1
+    "count": 2
   },
   {
     "slug": "clt",
@@ -1329,13 +1329,13 @@
     "slug": "simples-nacional",
     "name": "Simples Nacional",
     "description": "",
-    "count": 1
+    "count": 2
   },
   {
     "slug": "reforma-tributaria",
     "name": "reforma tributária",
     "description": "",
-    "count": 1
+    "count": 2
   },
   {
     "slug": "previdencia-privada",
@@ -1358,6 +1358,12 @@
   {
     "slug": "biografia",
     "name": "biografia",
+    "description": "",
+    "count": 1
+  },
+  {
+    "slug": "cnpj-tecnico",
+    "name": "CNPJ técnico",
     "description": "",
     "count": 1
   }

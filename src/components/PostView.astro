@@ -7,6 +7,7 @@ import PostCard from './PostCard.astro';
 import AdSlot from './AdSlot.astro';
 import CalcPjClt from './widgets/CalcPjClt.astro';
 import CalcPgbl from './widgets/CalcPgbl.astro';
+import CalcCnpjTecnico from './widgets/CalcCnpjTecnico.astro';
 import CalculadoraSelicPoupanca from './CalculadoraSelicPoupanca.astro';
 import { SITE } from '../site.config';
 import {
@@ -111,6 +112,7 @@ const jsonLd = [
     </div>
     {d.widgets.includes('calc-pj') && <CalcPjClt />}
     {d.widgets.includes('calc-pgbl') && <CalcPgbl />}
+    {d.widgets.includes('calc-cnpj-tecnico') && <CalcCnpjTecnico />}
     {d.widgets.includes('selic-poupanca') && <CalculadoraSelicPoupanca />}
 
     <AdSlot slot={slotBottom} />
